@@ -1,69 +1,21 @@
-# Advanced Ford Fulkerson Algorithm
+# Maximum flow and bipartite matching
 
-This repository contains C++ code files that implement the Advanced Ford Fulkerson Algorithm for solving network flow problems.
+Ford-Fulkerson in C++ with breadth-first search for augmenting paths (Edmonds-Karp). `Q1.cpp` prints the maximum flow and the minimum cut. `Q1_Bipartite_Matching.cpp` finds a maximum bipartite matching by running the same algorithm on a unit-capacity network. Course assignment.
 
-## Table of Contents
-
-- [Introduction](#introduction)
-- [Prerequisites](#prerequisites)
-- [Code Files](#code-files)
-- [Usage](#usage)
-- [Explanation of q1.cpp](#explanation-of-q1cpp)
-- [Explanation of q1_Bipartite_matching.cpp](#explanation-of-q1_bipartite_matchingcpp)
-- [Conclusion](#conclusion)
-
-## Introduction
-
-The Advanced Ford Fulkerson Algorithm is a graph algorithm used to find the maximum flow in a flow network. It is an extension of the classical Ford Fulkerson Algorithm, with additional optimizations and techniques for efficient flow computation.
-
-## Prerequisites
-
-To compile and run the C++ code files, you'll need:
-
-- C++ compiler (e.g., g++)
-- Basic knowledge of graph theory and network flows
-
-## Code Files
-
-This repository contains the following C++ code files:
-
-- [q1.cpp](Ford_Fulkerson/q1.cpp): Implementation of the Advanced Ford Fulkerson Algorithm for maximum flow computation.
-- [q1_Bipartite_matching.cpp](Ford_Fulkerson/q1_Bipartite_matching.cpp): Implementation of Bipartite Matching using the Ford Fulkerson Algorithm.
-
-## Usage
-
-1. Clone the repository:
+## Run
 
 ```bash
-git clone https://github.com/mrdetective007/Advanced_Ford_Fulkerson.git
+cd Ford_Fulkerson
+g++ -O2 Q1.cpp -o maxflow && ./maxflow
+g++ -O2 Q1_Bipartite_Matching.cpp -o matching && ./matching
 ```
 
-2. Navigate to the `Ford_Fulkerson` directory:
+- **Max flow** reads the file named in `main`. Set it to `testcase2.txt` or `testcase3.txt` first: the default, `testcase1.txt`, lacks the header line `n m s t` and crashes the program. Output goes to `output1.txt`.
+- **Matching** reads `testcase1_2_1.txt`: a line `n m k`, then `k` edges, with left vertices `0..n-1` and right vertices `n..n+m-1`. Output goes to `output1_2.txt`.
 
-```bash
-cd Advanced_Ford_Fulkerson/Ford_Fulkerson
-```
+| Input | Vertices | Edges | Max flow | Time (-O2) |
+|---|---|---|---|---|
+| `testcase2.txt` | 955 | 116,536 | 2,833,341 | 0.07 s |
+| `testcase3.txt` | 2,000 | 493,202 | 44,629 | 0.21 s |
 
-3. Compile and run the C++ code:
-
-```bash
-g++ q1.cpp -o advanced_ford_fulkerson
-./advanced_ford_fulkerson
-
-g++ q1_Bipartite_matching.cpp -o bipartite_matching
-./bipartite_matching
-```
-
-4. Follow the instructions in each code file to input the graph and required parameters. The code will output the maximum flow or the results of the bipartite matching.
-
-## Explanation of q1.cpp
-
-The `q1.cpp` file implements the Advanced Ford Fulkerson Algorithm for maximum flow computation in a flow network. It incorporates techniques like scaling and layered BFS to optimize flow augmentation. The code reads the graph's structure and capacities, calculates the maximum flow, and outputs the result.
-
-## Explanation of q1_Bipartite_matching.cpp
-
-The `q1_Bipartite_matching.cpp` file implements Bipartite Matching using the Ford Fulkerson Algorithm. It takes an input graph that represents a bipartite graph and computes the maximum matching by finding the maximum flow in an equivalent flow network.
-
-## Conclusion
-
-The Advanced Ford Fulkerson Algorithm and its extensions provide efficient solutions for network flow problems. The provided code files demonstrate the implementation of the algorithm and its application in finding maximum flows and bipartite matchings.
+`Q1_vis.py`, `vis1.py` and `visualizer.py` draw the network.
